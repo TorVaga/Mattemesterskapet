@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oppgave-telleren!</title>
+    <style>
+        body {
+            font-family: 'Arial Rounded MT Bold', 'Helvetica', sans-serif;
+            background-color: #f0f8ff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        h1 {
+            color: #2c3e50;
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px #fff;
+        }
+
+        #counter-container {
+            background: white;
+            padding: 50px;
+            border-radius: 50px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            text-align: center;
+            border: 8px solid #4CAF50;
+        }
+
+        #count {
+            font-size: 10rem;
+            font-weight: bold;
+            color: #4CAF50;
+            margin: 0;
+            transition: transform 0.2s;
+        }
+
+        .bump {
+            transform: scale(1.2);
+        }
+
+        button {
+            background-color: #ff4757;
+            color: white;
+            border: none;
+            padding: 25px 60px;
+            font-size: 2rem;
+            border-radius: 100px;
+            cursor: pointer;
+            box-shadow: 0 8px #ff6b81;
+            transition: all 0.1s;
+            margin-top: 30px;
+            outline: none;
+        }
+
+        button:active {
+            box-shadow: 0 2px #ff6b81;
+            transform: translateY(4px);
+        }
+
+        button:hover {
+            background-color: #ff6b81;
+        }
+
+        .stats {
+            margin-top: 20px;
+            color: #7f8c8d;
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🚀 Oppgave-fremgang!</h1>
+
+    <div id="counter-container">
+        <p id="count">0</p>
+        <button onclick="increment()">JEG ER FERDIG! 🎉</button>
+        <div class="stats">Antall løste oppgaver til sammen</div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+
+    <script>
+        let count = 0;
+        const countDisplay = document.getElementById('count');
+
+        function increment() {
+            // Øk tallet
+            count++;
+            countDisplay.innerText = count;
+
+            // Legg til en liten "hoppe"-animasjon på tallet
+            countDisplay.classList.add('bump');
+            setTimeout(() => countDisplay.classList.remove('bump'), 200);
+
+            // Skyt ut konfetti!
+            confetti({
+                particleCount: 100,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#ff4757', '#2ed573', '#1e90ff', '#ffa502']
+            });
+        }
+    </script>
+</body>
+</html>
